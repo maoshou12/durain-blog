@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durain 的出走日记</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   ✏️  这里是你要改的全部内容：个人信息 SITE + 文章 POSTS
+   改完保存、刷新即可。不用懂代码，照着格式抄就行。
+   ===================================================================== */
+
+const SITE = {
+  name: "Durain",                      // 名字
+  enName: "DURAIN",                    // 显示在头像里的字（有头像图片时不显示）
+  title: "Durain 的出走日记",           // 网站标题
+  tagline: "把日子过成一张不重样的车票。", // 一句话介绍
+  now: "大理 · 洱海边",                 // 现在在哪（显示在登机牌左边）
+  nextStop: "冰岛",                    // 下一站（显示在登机牌右边）
+  bio: "自由职业，半个摄影师，全职旅行爱好者。喜欢坐慢车、吃路边摊、和陌生的猫打招呼。这里记录我走过的路和路上的日常。",
+  avatar: "",                          // 头像图片地址，例如 "images/me.jpg"；留空就显示彩色字母头像
+  facts: ["ENFP", "射手座", "背包客 6 年", "胶片党"], // 小标签，随便加
+  links: [                             // 社交链接，不要的删掉
+    { label: "小红书", url: "https://www.xiaohongshu.com" },
+    { label: "Instagram", url: "https://instagram.com" },
+    { label: "邮箱 durain@example.com", url: "mailto:durain@example.com" }
+  ],
+  // 足迹：会变成护照印章 + 滚动条
+  footprints: [
+    { city: "大理",   country: "中国",   date: "2026.10" },
+    { city: "清迈",   country: "泰国",   date: "2026.03" },
+    { city: "里斯本", country: "葡萄牙", date: "2025.09" },
+    { city: "京都",   country: "日本",   date: "2025.04" },
+    { city: "青岛",   country: "中国",   date: "2024.08" },
+    { city: "伊斯坦布尔", country: "土耳其", date: "2024.05" }
+  ],
+  // 愿望清单：done 写 true 表示已经完成（会打勾）；整段删掉就不显示
+  wishlist: [
+    { text: "去冰岛追一次极光", done: false },
+    { text: "坐一趟西伯利亚铁路", done: false },
+    { text: "在撒哈拉睡一晚星空帐篷", done: false },
+    { text: "在清迈学会做冬阴功", done: true },
+    { text: "一个人去海边看日出", done: true },
+    { text: "在洱海边住满一个月", done: true }
+  ],
+  showWriteButton: true                // 网站正式给别人看时可改成 false，隐藏“写一篇”按钮
+};
+
+/* 文章：最新的放最上面。
+   id：只能用英文字母、数字、短横线，不能重复（会用在链接里）
+   color：pink / yellow / blue / lime / orange / violet / aqua 选一个
+   cover：封面图地址，留空会自动生成彩色封面
+   body：正文，支持简单格式：
+     # 大标题   ## 小标题   **加粗**   *斜体*   ==高亮==
+     - 列表     > 引用     [链接文字](网址)   ![图片说明](图片地址)
+     空一行 = 新段落
+*/
+const POSTS = [
+  {
+    id: "dali-erhai",
+    title: "在洱海边租了一个月的房子",
+    date: "2026-10-28",
+    place: "大理",
+    tags: ["慢生活", "中国"],
+    color: "aqua",
+    cover: "",
+    excerpt: "每天的计划只有一件事：日落前骑车去才村码头。",
+    body: `原本只打算待一周，结果在古城外的小院子里一住就是一个月。
+
+## 一天是怎么过的
+
+- 早上 9 点被隔壁的狗叫醒
+- 去菜市场买一把野生菌，老板教我怎么炒才不会中毒
+- 下午在院子里晒太阳、修照片
+- 日落前骑车去才村码头
+
+> 房东阿姨说：“来大理的人，一半是来疗伤的，一半是来找伤的。” 我说我是来晒太阳的。
+
+**最喜欢的地方**是喜洲的一家粑粑店，五块钱一个，甜咸都有，排队的全是本地人。
+
+下一站还没想好，可能先回家看看猫。`
+  },
+  {
+    id: "chiangmai-market",
+    title: "清迈周日夜市生存指南",
+    date: "2026-03-16",
+    place: "清迈",
+    tags: ["美食", "泰国"],
+    color: "orange",
+    cover: "",
+    excerpt: "带 500 泰铢，能吃到撑、还能买三条大象裤。",
+    body: `清迈的周日夜市从塔佩门一路延伸到古城中心，走完全程大概要三个小时。
+
+## 必吃清单
+
+- 芒果糯米饭（认准排队最长的那家）
+- 烤猪颈肉配糯米饭
+- 椰子冰淇淋，**一定要加花生碎**
+
+## 小建议
+
+天黑前一小时到，人少、光线好，适合拍照。==记得带现金==，很多小摊不能扫码。
+
+走累了就去寺庙里坐一会儿，晚上的寺庙亮着灯，特别安静。`
+  },
+  {
+    id: "lisbon-tram",
+    title: "里斯本，28 路电车和一场迷路",
+    date: "2025-09-22",
+    place: "里斯本",
+    tags: ["城市漫步", "欧洲"],
+    color: "yellow",
+    cover: "",
+    excerpt: "坐错了方向，却遇到了整趟旅程最好看的一次日落。",
+    body: `黄色的 28 路电车是里斯本的名片，也是我迷路的开始。
+
+我本来要去贝伦塔，结果坐反了方向，一路晃到了 Graça 的山顶。下车的时候正好赶上日落，整座城市的红屋顶都在发光。
+
+> 旅行里最好的部分，通常不在计划里。
+
+那天晚上在山脚下一家小酒馆听了一场 Fado，一句都听不懂，但听哭了。`
+  },
+  {
+    id: "kyoto-sakura",
+    title: "京都赏樱，避开人潮的三个地方",
+    date: "2025-04-05",
+    place: "京都",
+    tags: ["攻略", "日本"],
+    color: "pink",
+    cover: "",
+    excerpt: "清晨六点的哲学之道，只属于早起的人和猫。",
+    body: `京都的樱花季人多到怀疑人生，但还是有安静的角落。
+
+## 我的私藏
+
+- **哲学之道**：一定要早上 6 点前去
+- **蹴上倾斜铁道**：中午人多，傍晚反而好
+- **原谷苑**：要坐公交上山，人少花多
+
+穿了一双新鞋，走了两万步，脚后跟磨破了。下次记得带创可贴。`
+  }
+];
+</script>
+<script>
+/* 记住访客上次选的日间 / 夜间模式 */
+try { var t = localStorage.getItem("durain-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<style>
+:root {
+  /* 多巴胺色：亮底 + 深墨描边 + 七种高饱和糖果色 */
+  --ink: #1d1236;      /* 文字和描边 */
+  --paper: #fdfaff;    /* 页面底色 */
+  --card: #ffffff;     /* 卡片底色 */
+  --muted: #6b5f86;
+  --shadow: #1d1236;   /* 硬阴影 */
+  --hl: #ffd23f;       /* 名字下的荧光笔 */
+  --link: #4361ff;
+  --dark: #1d1236;     /* 糖果色块上的固定深色字 */
+  --pink: #ff4fa3;
+  --yellow: #ffd23f;
+  --blue: #4361ff;
+  --lime: #a3e635;
+  --orange: #ff7a3d;
+  --violet: #9b6bff;
+  --aqua: #2dd4e6;
+  --display: "ZCOOL KuaiLe", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --latin: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --line: 2.5px solid var(--ink);
+  --pop: 5px 5px 0 var(--shadow);
+  --pop-s: 3px 3px 0 var(--shadow);
+  color-scheme: light;
+  /* 布局：贴纸风单栏，名片 + 登机牌 → 滚动足迹条 → 文章卡片 → 护照印章 → 关于 */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #efe6ff; --paper: #150d2b; --card: #221842; --muted: #b9addb;
+    --shadow: #6f4cf5; --hl: #ff4fa3; --link: #94a6ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #efe6ff; --paper: #150d2b; --card: #221842; --muted: #b9addb;
+  --shadow: #6f4cf5; --hl: #ff4fa3; --link: #94a6ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(color-mix(in srgb, var(--violet) 24%, transparent) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { text-wrap: balance; line-height: 1.25; margin: 0; }
+
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+/* 阅读进度条 */
+.progress { position: fixed; inset: 0 0 auto 0; height: 5px; z-index: 40; pointer-events: none; }
+.progress i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--lime), var(--aqua), var(--blue), var(--violet)); }
+
+/* 顶栏 */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: var(--line);
+}
+.top .wrap { display: flex; align-items: center; gap: 8px; height: 60px; }
+.logo { font-family: var(--display); font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.logo-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--pink); border: 2px solid var(--ink); animation: bob 2.4s ease-in-out infinite; }
+.logo-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav { flex: none; display: flex; align-items: center; gap: 4px; }
+.nav a { text-decoration: none; padding: 6px 12px; border-radius: 99px; font-weight: 600; font-size: 15px; }
+.nav a:hover { background: var(--yellow); color: var(--dark); }
+.theme-btn { flex: none; width: 36px; height: 36px; border-radius: 50%; border: var(--line); background: var(--card); display: grid; place-items: center; padding: 0; transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+.theme-btn:hover { transform: rotate(20deg) scale(1.08); }
+.theme-btn i { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); }
+.theme-btn[aria-pressed="true"] i { background: transparent; border: 0; box-shadow: inset -6px -3px 0 0 var(--yellow); }
+
+/* 名片区 */
+.hero { padding: 40px 0 28px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+.avatar {
+  width: 148px; height: 148px; padding: 0; border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%;
+  border: var(--line); box-shadow: var(--pop);
+  background: conic-gradient(from 200deg, var(--pink), var(--orange), var(--yellow), var(--lime), var(--aqua), var(--blue), var(--violet), var(--pink));
+  display: grid; place-items: center; overflow: hidden;
+  font-family: var(--latin); font-weight: 800; font-size: 28px; color: #fff;
+  text-shadow: 2px 2px 0 var(--dark); letter-spacing: .02em;
+  animation: morph 9s ease-in-out infinite; transition: transform .2s cubic-bezier(.3,1.6,.5,1);
+}
+.avatar:hover { transform: rotate(-6deg) scale(1.04); }
+.avatar:active { transform: scale(.95); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hi { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 6vw, 58px); }
+.hi .hl { background: linear-gradient(transparent 60%, var(--hl) 60%); padding: 0 6px; }
+.tagline { font-size: 18px; color: var(--muted); margin: 6px 0 16px; }
+
+/* 登机牌 */
+.ticket { display: flex; max-width: 540px; border: var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--pop); overflow: hidden; }
+.ticket-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 12px 18px; }
+.leg { min-width: 0; }
+.leg small, .ticket-stub small { display: block; font-family: var(--latin); font-weight: 700; font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+.leg b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.25; }
+.fly { flex: 1; min-width: 40px; height: 24px; position: relative; }
+.fly::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2.5px dashed var(--ink); opacity: .45; }
+.fly svg { position: absolute; top: 50%; left: calc(50% - 11px); transform: translateY(-50%) rotate(45deg); animation: fly 3.6s linear infinite; }
+.ticket-stub { flex: none; border-left: 2.5px dashed var(--ink); background: var(--yellow); color: var(--dark); padding: 10px 16px; display: grid; gap: 3px; align-content: center; }
+.ticket-stub small { color: var(--dark); opacity: .7; }
+.ticket-stub b { font-family: var(--latin); font-weight: 800; font-size: 15px; letter-spacing: .06em; line-height: 1.2; }
+.barcode { display: block; height: 20px; width: 84px; background: repeating-linear-gradient(90deg, var(--dark) 0 2px, transparent 2px 4px, var(--dark) 4px 7px, transparent 7px 9px, var(--dark) 9px 10px, transparent 10px 13px); }
+
+.chip { display: inline-flex; align-items: center; gap: 8px; border: var(--line); border-radius: 99px; padding: 4px 14px; font-weight: 600; font-size: 14px; background: var(--card); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* 数字 */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 4px 0 26px; }
+.stat { border: var(--line); border-radius: 18px; padding: 14px 18px; box-shadow: var(--pop); color: var(--dark); display: flex; align-items: baseline; gap: 8px; transition: transform .2s; }
+.stat:hover { transform: translate(-2px, -2px) rotate(-1deg); }
+.stat b { font-family: var(--latin); font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-weight: 600; }
+.stat:nth-child(1) { background: var(--pink); }
+.stat:nth-child(2) { background: var(--yellow); }
+.stat:nth-child(3) { background: var(--lime); }
+
+/* 足迹滚动条 */
+.ticker-wrap { overflow: hidden; padding: 26px 0; margin-bottom: 14px; }
+.ticker { border-block: var(--line); background: var(--dark); color: #fdfaff; overflow: hidden; transform: rotate(-1.2deg); margin: 0 -24px; }
+.ticker-track { display: flex; gap: 36px; width: max-content; padding: 10px 0; animation: slide 28s linear infinite; font-family: var(--display); font-size: 22px; }
+.ticker-track span { display: inline-flex; align-items: center; gap: 36px; white-space: nowrap; }
+.ticker-track span::after { content: "✦"; color: var(--yellow); }
+
+/* 文章区 */
+#posts, #footprints, #about { scroll-margin-top: 78px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; margin-bottom: 18px; }
+.section-head h2 { font-family: var(--display); font-size: 34px; font-weight: 400; }
+.section-head .count { font-family: var(--latin); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.filter { border: var(--line); background: var(--card); border-radius: 99px; padding: 3px 14px; font-weight: 600; font-size: 14px; transition: transform .15s, background .15s; }
+.filter:hover { transform: translateY(-2px); }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tools { display: flex; gap: 10px; margin-bottom: 24px; }
+.search { flex: 1; min-width: 0; border: var(--line); border-radius: 14px; padding: 10px 16px; background: var(--card); font-size: 15px; }
+.search::placeholder { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 26px; }
+.card {
+  border: var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--pop);
+  text-decoration: none; display: flex; flex-direction: column; overflow: hidden;
+  transition: transform .22s cubic-bezier(.3,1.6,.5,1), box-shadow .22s;
+}
+.card:nth-child(3n+1) { transform: rotate(-.8deg); }
+.card:nth-child(3n+2) { transform: rotate(.6deg); }
+.card:hover { transform: translate(-3px, -4px) rotate(0); box-shadow: 9px 10px 0 var(--shadow); }
+.cover { aspect-ratio: 16 / 10; position: relative; border-bottom: var(--line); overflow: hidden; }
+.cover img, .article-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.gen-cover { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.gen-cover .big { font-family: var(--display); font-size: 60px; line-height: 1.1; text-align: center; padding: 0 12px; color: #fff; -webkit-text-stroke: 2px var(--dark); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--dark); position: relative; z-index: 1; }
+.gen-cover .blob { position: absolute; border-radius: 50%; border: 2px solid var(--dark); aspect-ratio: 1; }
+.card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card h3 { font-size: 20px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.tag { font-size: 12px; font-weight: 700; color: var(--dark); border: 2px solid var(--dark); border-radius: 99px; padding: 0 9px; }
+.draft-badge { position: absolute; top: 10px; left: 10px; z-index: 3; background: var(--dark); color: var(--yellow); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+.empty { border: 2.5px dashed var(--ink); border-radius: 22px; padding: 40px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
+
+/* 护照印章 */
+.passport { margin-top: 64px; }
+.stamps { display: flex; flex-wrap: wrap; gap: 18px; padding: 26px; border: var(--line); border-radius: 26px; background: var(--card); box-shadow: var(--pop); }
+.stamp {
+  width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  color: color-mix(in srgb, var(--c) 70%, var(--ink));
+  border: 3px dashed currentColor; position: relative; line-height: 1.2;
+  transition: transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.stamp::before { content: ""; position: absolute; inset: 7px; border: 2px solid currentColor; border-radius: 50%; }
+.stamp:hover { transform: rotate(0deg) scale(1.08) !important; }
+.stamp b { font-family: var(--display); font-weight: 400; font-size: 24px; display: block; padding: 0 12px; }
+.stamp small { font-family: var(--latin); font-weight: 700; font-size: 12px; letter-spacing: .08em; display: block; }
+
+/* 关于 */
+.about { margin-top: 64px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; }
+.panel { border: var(--line); border-radius: 26px; padding: 26px; box-shadow: var(--pop); }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin-bottom: 10px; }
+.panel.bio { background: var(--violet); color: #fff; }
+.panel.bio p { margin: 0 0 16px; max-width: 60ch; font-size: 17px; }
+.panel.links { background: var(--yellow); color: var(--dark); }
+.link-list { display: grid; gap: 10px; }
+.link-list a {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; text-decoration: none; font-weight: 700;
+  background: var(--card); color: var(--ink); border: 2.5px solid var(--dark); border-radius: 14px; padding: 10px 14px; transition: transform .15s;
+  overflow-wrap: anywhere;
+}
+.link-list a:hover { transform: translateX(4px); background: var(--pink); color: #fff; }
+.panel.wish { grid-column: 1 / -1; background: var(--card); }
+.wish-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.wish-head h2 { margin: 0; }
+.wish-head span { font-family: var(--latin); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wish-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 22px; }
+.wish-list li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.wish-list .box { flex: none; width: 24px; height: 24px; border: var(--line); border-radius: 8px; display: grid; place-items: center; font-size: 15px; line-height: 1; font-weight: 800; color: var(--dark); }
+.wish-list .done .box { background: var(--lime); transform: rotate(-6deg); }
+.wish-list .done .txt { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* 阅读页 */
+.reader { padding: 30px 0 80px; }
+.back { display: inline-flex; gap: 6px; align-items: center; text-decoration: none; font-weight: 700; border: var(--line); border-radius: 99px; padding: 4px 14px; background: var(--card); box-shadow: var(--pop-s); margin-bottom: 22px; }
+.back:hover { background: var(--yellow); color: var(--dark); }
+.article-cover { border: var(--line); border-radius: 26px; overflow: hidden; box-shadow: var(--pop); aspect-ratio: 21 / 9; position: relative; }
+.article-cover .gen-cover .big { font-size: clamp(52px, 11vw, 120px); }
+.article-head { max-width: 680px; margin: 30px auto 0; }
+.article-head h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 46px); margin: 10px 0 12px; }
+.prose { max-width: 680px; margin: 26px auto 0; font-size: 17.5px; line-height: 1.95; overflow-wrap: anywhere; }
+.prose h2, .prose h3, .prose h4 { font-family: var(--display); font-weight: 400; margin: 1.6em 0 .5em; }
+.prose h2 { font-size: 30px; } .prose h3 { font-size: 25px; } .prose h4 { font-size: 20px; }
+.prose h3::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--accent, var(--pink)); border: 2px solid var(--ink); margin-right: 10px; transform: rotate(12deg) translateY(-2px); }
+.prose p { margin: 0 0 1.1em; }
+.prose ul { padding-left: 1.3em; margin: 0 0 1.1em; }
+.prose li::marker { color: var(--accent, var(--pink)); }
+.prose blockquote { margin: 1.4em 0; padding: 14px 20px; border: var(--line); border-radius: 18px; background: color-mix(in srgb, var(--accent, var(--pink)) 22%, var(--card)); font-size: 17px; }
+.prose mark { background: var(--yellow); color: var(--dark); padding: 0 3px; border-radius: 3px; }
+.prose code { background: color-mix(in srgb, var(--violet) 20%, var(--card)); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+.prose img { border: var(--line); border-radius: 18px; margin: 1.2em 0; }
+.prose a { color: var(--link); font-weight: 600; }
+.pager { max-width: 680px; margin: 50px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pager a { border: var(--line); border-radius: 18px; padding: 12px 16px; text-decoration: none; background: var(--card); box-shadow: var(--pop-s); font-weight: 600; }
+.pager a:hover { background: var(--aqua); color: var(--dark); }
+.pager a:hover small { color: var(--dark); }
+.pager small { display: block; color: var(--muted); font-weight: 700; }
+.pager .next { text-align: right; grid-column: 2; }
+
+/* 按钮 */
+.btn { border: var(--line); border-radius: 12px; padding: 8px 16px; font-weight: 800; background: var(--card); box-shadow: var(--pop-s); transition: transform .12s; white-space: nowrap; }
+.btn:hover { transform: translate(-1px, -2px); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn.primary { background: var(--lime); color: var(--dark); }
+.btn.blue { background: var(--blue); color: #fff; }
+.btn.sun { background: var(--yellow); color: var(--dark); border-radius: 14px; }
+.btn.ghost { box-shadow: none; }
+
+/* 写文章 */
+.fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 30;
+  background: var(--pink); color: #fff; border: var(--line); border-radius: 99px; padding: 12px 20px;
+  font-weight: 800; font-size: 16px; box-shadow: var(--pop); text-decoration: none; display: inline-flex; gap: 8px; align-items: center;
+  transition: transform .2s cubic-bezier(.3,1.6,.5,1);
+}
+.fab:hover { transform: translate(-2px, -3px) rotate(-3deg); }
+.editor { padding: 30px 0 90px; }
+.editor h1 { font-family: var(--display); font-weight: 400; font-size: 38px; margin-bottom: 6px; }
+.editor .hint { color: var(--muted); margin: 0 0 22px; max-width: 70ch; }
+.ed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+.form { display: grid; gap: 14px; border: var(--line); border-radius: 22px; padding: 20px; background: var(--card); box-shadow: var(--pop); min-width: 0; }
+.form label { font-weight: 700; font-size: 14px; display: grid; gap: 5px; }
+.form input, .form textarea { border: 2px solid var(--ink); border-radius: 12px; padding: 9px 12px; background: var(--paper); width: 100%; min-width: 0; }
+.form textarea { min-height: 260px; resize: vertical; line-height: 1.7; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-label { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2.5px solid var(--ink); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--card), 0 0 0 5.5px var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.preview { border: var(--line); border-radius: 22px; padding: 20px; background: var(--card); position: sticky; top: 78px; max-height: calc(100vh - 100px); overflow: auto; min-width: 0; }
+.preview .prose { margin-top: 10px; font-size: 16px; }
+.preview .label { font-weight: 800; font-size: 13px; color: var(--muted); letter-spacing: .1em; }
+.preview-title { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 16px 0 4px; }
+.code-out { width: 100%; min-height: 170px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; border: 2px solid var(--ink); border-radius: 12px; padding: 10px; background: #1d1236 !important; color: #e9ffb0; }
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 99px; font-weight: 700; opacity: 0; transition: .25s; z-index: 50; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.drafts { margin-top: 26px; }
+.drafts h3 { font-family: var(--display); font-weight: 400; font-size: 22px; margin-bottom: 10px; }
+.draft-row { display: flex; align-items: center; gap: 10px; border: 2px solid var(--ink); border-radius: 14px; padding: 8px 12px; background: var(--card); margin-bottom: 8px; }
+.draft-row span { flex: 1; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+
+.confetti { position: fixed; z-index: 60; width: 11px; height: 11px; border: 2px solid var(--dark); pointer-events: none; }
+
+[hidden] { display: none !important; }
+
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes morph { 50% { border-radius: 58% 42% 45% 55% / 45% 55% 45% 55%; } }
+@keyframes rise { from { opacity: .3; transform: translateY(14px); } }
+@keyframes fly {
+  0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; }
+  100% { left: calc(100% - 22px); opacity: 0; }
+}
+.view > .wrap { animation: rise .45s ease-out both; }
+
+@media (max-width: 760px) {
+  .logo { font-size: 18px; }
+  .nav a { padding: 6px 7px; font-size: 14px; }
+  .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 28px; }
+  .avatar { width: 108px; height: 108px; font-size: 21px; }
+  .stats { gap: 10px; }
+  .stat { padding: 10px 12px; flex-direction: column; gap: 2px; }
+  .stat b { font-size: 30px; }
+  .stat span { font-size: 13px; }
+  .about, .ed-grid { grid-template-columns: 1fr; }
+  .preview { position: static; max-height: none; }
+  .filters { margin-left: 0; }
+  .stamp { width: 104px; height: 104px; }
+  .stamp b { font-size: 19px; }
+  .stamps { gap: 12px; padding: 18px; justify-content: center; }
+  .row2 { grid-template-columns: 1fr; }
+  .gen-cover .big { font-size: 52px; }
+}
+@media (max-width: 520px) {
+  .ticket-stub { display: none; }
+  .ticket-main { padding: 10px 14px; gap: 10px; }
+  .leg b { font-size: 19px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" hidden><i></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-dot"></span><span class="logo-text" id="logoText"></span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#posts">文章</a>
+      <a href="#footprints">足迹</a>
+      <a href="#about">关于</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切换夜间模式" title="切换日间 / 夜间"><i></i></button>
+  </div>
+</header>
+
+<main>
+  <!-- 首页 -->
+  <section id="home" class="view">
+    <div class="wrap">
+      <div class="hero">
+        <button class="avatar" id="avatar" type="button" aria-label="撒一把彩纸"></button>
+        <div>
+          <h1 class="hi">嗨，我是 <span class="hl" id="heroName"></span></h1>
+          <p class="tagline" id="tagline"></p>
+          <div class="ticket">
+            <div class="ticket-main">
+              <div class="leg"><small>现在 NOW</small><b id="nowAt"></b></div>
+              <div class="fly" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 11 22 2 15 22 11 13Z" fill="#ff4fa3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="leg"><small>下一站 NEXT</small><b id="nextStop"></b></div>
+            </div>
+            <div class="ticket-stub" aria-hidden="true"><small>PASSENGER</small><b id="stubName"></b><span class="barcode"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-track" id="ticker"></div></div></div>
+
+    <div class="wrap">
+      <div id="posts">
+        <div class="section-head">
+          <h2>路上的故事</h2><span class="count" id="postCount"></span>
+          <div class="filters" id="filters" role="group" aria-label="按标签筛选"></div>
+        </div>
+        <div class="tools">
+          <input class="search" id="search" type="search" placeholder="搜一搜：城市、标题、标签……" aria-label="搜索文章">
+          <button class="btn sun" id="randomBtn" type="button">随机看一篇</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <div class="passport" id="footprints">
+        <div class="section-head"><h2>护照印章</h2><span class="count" id="stampCount"></span></div>
+        <div class="stamps" id="stamps"></div>
+      </div>
+
+      <div class="about" id="about">
+        <div class="panel bio">
+          <h2>关于我</h2>
+          <p id="bio"></p>
+          <div class="chips" id="facts"></div>
+        </div>
+        <div class="panel links">
+          <h2>来找我玩</h2>
+          <div class="link-list" id="links"></div>
+        </div>
+        <div class="panel wish" id="wishPanel">
+          <div class="wish-head"><h2>愿望清单</h2><span id="wishCount"></span></div>
+          <ul class="wish-list" id="wishList"></ul>
+        </div>
+      </div>
+
+      <footer id="foot"></footer>
+    </div>
+  </section>
+
+  <!-- 阅读页 -->
+  <section id="reader" class="view reader" hidden>
+    <div class="wrap" id="readerInner"></div>
+  </section>
+
+  <!-- 写文章 -->
+  <section id="editor" class="view editor" hidden>
+    <div class="wrap">
+      <a class="back" href="#">← 回首页</a>
+      <h1>写一篇新日记</h1>
+      <p class="hint">写完点「存草稿」可以先在这台设备上看效果；想让所有人都看到，点「生成代码」，把代码粘贴到网页文件里 <b>POSTS = [</b> 的下一行，保存即可。</p>
+      <div class="ed-grid">
+        <form class="form" id="edForm" autocomplete="off">
+          <label for="f-title">标题<input id="f-title" placeholder="今天去了哪里？"></label>
+          <div class="row2">
+            <label for="f-place">地点<input id="f-place" placeholder="例如：成都"></label>
+            <label for="f-date">日期<input id="f-date" type="date"></label>
+          </div>
+          <label for="f-tags">标签（用逗号隔开）<input id="f-tags" placeholder="美食, 中国"></label>
+          <label for="f-excerpt">一句话简介<input id="f-excerpt" placeholder="显示在卡片上"></label>
+          <label for="f-cover">封面图地址（可不填）<input id="f-cover" placeholder="images/chengdu.jpg"></label>
+          <div>
+            <div class="field-label">卡片颜色</div>
+            <div class="swatches" id="swatches" role="group" aria-label="卡片颜色"></div>
+          </div>
+          <label for="f-body">正文<textarea id="f-body" placeholder="空一行是新段落。&#10;## 小标题&#10;- 列表&#10;**加粗** ==高亮==&#10;> 引用一句话"></textarea></label>
+          <div class="actions">
+            <button type="submit" class="btn primary">存草稿</button>
+            <button type="button" class="btn blue" id="genCode">生成代码</button>
+            <button type="button" class="btn ghost" id="clearForm">清空</button>
+          </div>
+          <div id="codeBox" hidden>
+            <textarea class="code-out" id="codeOut" readonly aria-label="文章代码"></textarea>
+            <div class="actions" style="margin-top:8px"><button type="button" class="btn" id="copyCode">复制代码</button></div>
+          </div>
+        </form>
+        <div style="min-width:0">
+          <div class="preview">
+            <div class="label">实时预览</div>
+            <div id="livePreview"></div>
+          </div>
+          <div class="drafts" id="draftsBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="fab" id="fab" href="#write">✎ 写一篇</a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const COLORS = ["pink", "yellow", "blue", "lime", "orange", "violet", "aqua"];
+  const $ = (s) => document.querySelector(s);
+  const root = document.documentElement;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // 只拦截危险链接，其余（包括中文文件名的图片）都放行
+  const safeUrl = (u) => {
+    u = String(u ?? "").trim();
+    const probe = u.replace(/[\u0000-\u0020]/g, "").toLowerCase();
+    if (/^(javascript|vbscript|file):/.test(probe)) return "#";
+    if (probe.startsWith("data:") && !probe.startsWith("data:image/")) return "#";
+    return u;
+  };
+  const col = (c) => (COLORS.includes(c) ? `var(--${c})` : "var(--pink)");
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }
+  };
+
+  /* ---------- 草稿（只存在本机浏览器） ---------- */
+  const store = {
+    get() { try { const v = JSON.parse(ls.get("durain-drafts") || ls.get("yuzu-drafts") || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } },
+    set(v) { return ls.set("durain-drafts", JSON.stringify(v)); }
+  };
+  let drafts = store.get();
+  const allPosts = () => [...drafts.map((d) => ({ ...d, draft: true })), ...POSTS]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  /* ---------- 日间 / 夜间 ---------- */
+  const darkMq = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : darkMq.matches);
+  const syncTheme = () => $("#themeBtn").setAttribute("aria-pressed", String(isDark()));
+  $("#themeBtn").addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next; ls.set("durain-theme", next); syncTheme();
+  });
+  if (darkMq.addEventListener) darkMq.addEventListener("change", syncTheme);
+  new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  syncTheme();
+
+  /* ---------- 迷你 Markdown ---------- */
+  function inline(s) {
+    return esc(s)
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img src="${safeUrl(u)}" alt="${a}" loading="lazy">`)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${t}</a>`)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/==([^=]+)==/g, "<mark>$1</mark>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  function md(src) {
+    const out = []; let para = [], list = [];
+    const flushP = () => { if (para.length) { out.push(`<p>${para.map(inline).join("<br>")}</p>`); para = []; } };
+    const flushL = () => { if (list.length) { out.push(`<ul>${list.map((l) => `<li>${inline(l)}</li>`).join("")}</ul>`); list = []; } };
+    for (const raw of String(src || "").split("\n")) {
+      const line = raw.trim();
+      let m;
+      if (!line) { flushP(); flushL(); continue; }
+      if ((m = line.match(/^(#{1,3})\s+(.*)/))) { flushP(); flushL(); const n = m[1].length + 1; out.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
+      if ((m = line.match(/^>\s?(.*)/))) { flushP(); flushL(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); continue; }
+      if ((m = line.match(/^[-*]\s+(.*)/))) { flushP(); list.push(m[1]); continue; }
+      if (/^!\[[^\]]*\]\([^)\s]+\)$/.test(line)) { flushP(); flushL(); out.push(inline(line)); continue; }
+      flushL(); para.push(line);
+    }
+    flushP(); flushL();
+    return out.join("");
+  }
+
+  /* ---------- 封面 ---------- */
+  function cover(p) {
+    const others = COLORS.filter((x) => x !== p.color);
+    let h = 7; for (const ch of String(p.id || p.title || "")) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    const a = others[h % others.length], b = others[(h >>> 5) % others.length];
+    const label = p.place || String(p.title || "").slice(0, 4) || "路上";
+    const gen = `<div class="gen-cover" style="background:${col(p.color)}">
+      <span class="blob" style="width:46%;background:var(--${a});left:${-8 + (h % 20)}%;top:${-18 + (h % 15)}%"></span>
+      <span class="blob" style="width:30%;background:var(--${b});right:${-4 + (h % 10)}%;bottom:${-12 + (h % 12)}%"></span>
+      <span class="big">${esc(label)}</span></div>`;
+    if (!p.cover) return gen;
+    return `${gen}<img src="${esc(safeUrl(p.cover))}" alt="" loading="lazy" onerror="this.remove()">`;
+  }
+  const readMins = (p) => Math.max(1, Math.round(String(p.body || "").length / 400));
+  const fmtDate = (d) => esc(String(d || "").replace(/-/g, "."));
+  const metaRow = (p, extra = "") => `<div class="meta"><span>${fmtDate(p.date)}</span><span>📍 ${esc(p.place || "路上")}</span><span>${readMins(p)} 分钟读完</span>${extra}</div>`;
+  const tagRow = (p) => `<div class="tags">${(p.tags || []).map((t) => `<span class="tag" style="background:color-mix(in srgb, ${col(p.color)} 38%, #fff)">${esc(t)}</span>`).join("")}</div>`;
+
+  /* ---------- 彩纸 ---------- */
+  function burst(x, y) {
+    if (reduceMotion() || !document.body.animate) return;
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("span");
+      el.className = "confetti";
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.style.background = `var(--${COLORS[i % COLORS.length]})`;
+      el.style.borderRadius = i % 3 === 0 ? "50%" : i % 3 === 1 ? "3px" : "50% 0 50% 0";
+      document.body.appendChild(el);
+      const ang = (Math.PI * 2 * i) / 18 + Math.random() * 0.5;
+      const dist = 70 + Math.random() * 90;
+      const anim = el.animate([
+        { transform: "translate(-50%, -50%) rotate(0deg) scale(1)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist + 50}px)) rotate(${Math.random() * 540 - 270}deg) scale(.6)`, opacity: 0 }
+      ], { duration: 750 + Math.random() * 350, easing: "cubic-bezier(.2,.8,.3,1)", fill: "forwards" });
+      anim.onfinish = () => el.remove();
+    }
+  }
+  $("#avatar").addEventListener("click", (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+  });
+
+  /* ---------- 首页 ---------- */
+  let activeTag = "全部", query = "";
+  function renderStatic() {
+    $("#logoText").textContent = SITE.title;
+    $("#heroName").textContent = SITE.name;
+    $("#stubName").textContent = SITE.enName || SITE.name;
+    $("#tagline").textContent = SITE.tagline;
+    $("#nowAt").textContent = SITE.now;
+    $("#nextStop").textContent = SITE.nextStop;
+    $("#avatar").innerHTML = SITE.avatar ? `<img src="${esc(safeUrl(SITE.avatar))}" alt="${esc(SITE.name)}的头像">` : esc(SITE.enName || SITE.name);
+    $("#bio").textContent = SITE.bio;
+    $("#facts").innerHTML = (SITE.facts || []).map((f) => `<span class="chip">${esc(f)}</span>`).join("");
+    $("#links").innerHTML = (SITE.links || []).map((l) => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener"><span>${esc(l.label)}</span><span aria-hidden="true">↗</span></a>`).join("");
+
+    const fp = SITE.footprints || [];
+    const countries = new Set(fp.map((f) => f.country)).size;
+    const items = fp.map((f) => `<span>${esc(f.city)} · ${esc(f.country)}</span>`).join("");
+    $("#ticker").innerHTML = items + items;
+    $("#stampCount").textContent = `${fp.length} 座城市 / ${countries} 个国家`;
+    $("#stamps").innerHTML = fp.map((f, i) => {
+      const rot = ((i * 37) % 24) - 12;
+      return `<div class="stamp" style="--c:var(--${COLORS[i % COLORS.length]});transform:rotate(${rot}deg)"><div><small>${esc(f.country)}</small><b>${esc(f.city)}</b><small>${esc(f.date)}</small></div></div>`;
+    }).join("");
+
+    const wish = SITE.wishlist || [];
+    $("#wishPanel").hidden = !wish.length;
+    $("#wishCount").textContent = `${wish.filter((w) => w.done).length} / ${wish.length} 已完成`;
+    $("#wishList").innerHTML = wish.map((w) => `<li class="${w.done ? "done" : ""}"><span class="box" aria-hidden="true">${w.done ? "✓" : ""}</span><span class="txt">${esc(w.text)}${w.done ? '<span hidden>（已完成）</span>' : ""}</span></li>`).join("");
+
+    $("#foot").textContent = `© ${new Date().getFullYear()} ${SITE.name} · 世界很大，慢慢走`;
+    renderStats();
+  }
+  function renderStats() {
+    const fp = SITE.footprints || [];
+    const countries = new Set(fp.map((f) => f.country)).size;
+    $("#stats").innerHTML = [[allPosts().length, "篇日记"], [fp.length, "座城市"], [countries, "个国家"]]
+      .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+  }
+  function renderList() {
+    const posts = allPosts();
+    const tags = ["全部", ...new Set(posts.flatMap((p) => p.tags || []))];
+    if (!tags.includes(activeTag)) activeTag = "全部";
+    $("#filters").innerHTML = tags.map((t) => `<button class="filter" type="button" aria-pressed="${t === activeTag}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
+    const q = query.trim().toLowerCase();
+    const shown = posts.filter((p) => (activeTag === "全部" || (p.tags || []).includes(activeTag)) &&
+      (!q || [p.title, p.place, p.excerpt, ...(p.tags || [])].join(" ").toLowerCase().includes(q)));
+    $("#postCount").textContent = `${shown.length} 篇`;
+    $("#grid").innerHTML = shown.length ? shown.map((p) => `
+      <a class="card" href="#p-${esc(p.id)}">
+        <div class="cover">${p.draft ? '<span class="draft-badge">草稿 · 仅本机可见</span>' : ""}${cover(p)}</div>
+        <div class="card-body">
+          ${metaRow(p)}
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.excerpt || "")}</p>
+          ${tagRow(p)}
+        </div>
+      </a>`).join("") : `<div class="empty">没有找到相关的日记，换个关键词试试？</div>`;
+  }
+  $("#filters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tag]"); if (!b) return;
+    activeTag = b.dataset.tag; renderList();
+  });
+  $("#search").addEventListener("input", (e) => { query = e.target.value; renderList(); });
+  $("#randomBtn").addEventListener("click", () => {
+    const posts = allPosts(); if (!posts.length) return;
+    location.hash = "p-" + posts[Math.floor(Math.random() * posts.length)].id;
+  });
+
+  /* ---------- 阅读页 ---------- */
+  function renderPost(id) {
+    const posts = allPosts();
+    const i = posts.findIndex((p) => p.id === id);
+    const p = posts[i], newer = posts[i - 1], older = posts[i + 1];
+    $("#readerInner").style.setProperty("--accent", col(p.color));
+    $("#readerInner").innerHTML = `
+      <a class="back" href="#posts">← 所有日记</a>
+      <div class="article-cover">${cover(p)}</div>
+      <div class="article-head">
+        ${metaRow(p, p.draft ? "<span>草稿</span>" : "")}
+        <h1>${esc(p.title)}</h1>
+        ${tagRow(p)}
+      </div>
+      <article class="prose">${md(p.body)}</article>
+      <nav class="pager" aria-label="上一篇和下一篇">
+        ${newer ? `<a href="#p-${esc(newer.id)}"><small>← 更新的一篇</small>${esc(newer.title)}</a>` : "<span></span>"}
+        ${older ? `<a class="next" href="#p-${esc(older.id)}"><small>更早的一篇 →</small>${esc(older.title)}</a>` : ""}
+      </nav>`;
+    document.title = `${p.title} · ${SITE.title}`;
+  }
+  const bar = $("#progress").firstElementChild;
+  function onScroll() {
+    if ($("#progress").hidden) return;
+    const max = root.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+
+  /* ---------- 编辑器 ---------- */
+  let pickColor = "pink", editingId = null;
+  const F = (k) => $("#f-" + k);
+  const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const syncSwatches = () => document.querySelectorAll(".swatch").forEach((s) => s.setAttribute("aria-pressed", String(s.dataset.c === pickColor)));
+  $("#swatches").innerHTML = COLORS.map((c) => `<button type="button" class="swatch" style="background:var(--${c})" data-c="${c}" aria-label="${c}" aria-pressed="false"></button>`).join("");
+  $("#swatches").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    pickColor = b.dataset.c; syncSwatches(); livePreview();
+  });
+  function newId(date) {
+    const base = "post-" + String(date || today()).replace(/-/g, "");
+    const taken = new Set([...POSTS, ...drafts].map((x) => x.id));
+    let id = base, n = 2;
+    while (taken.has(id)) id = `${base}-${n++}`;
+    return id;
+  }
+  function readForm() {
+    return {
+      id: editingId || "",
+      title: F("title").value.trim() || "无题",
+      date: F("date").value || today(),
+      place: F("place").value.trim(),
+      tags: F("tags").value.split(/[,，、]/).map((s) => s.trim()).filter(Boolean),
+      color: pickColor,
+      cover: F("cover").value.trim(),
+      excerpt: F("excerpt").value.trim(),
+      body: F("body").value
+    };
+  }
+  function livePreview() {
+    const p = readForm();
+    $("#livePreview").style.setProperty("--accent", col(p.color));
+    $("#livePreview").innerHTML = `
+      <div class="article-cover" style="aspect-ratio:16/8;margin-top:10px">${cover({ ...p, id: p.id || p.title })}</div>
+      <h2 class="preview-title">${esc(p.title)}</h2>
+      <div class="meta"><span>${fmtDate(p.date)}</span><span>📍 ${esc(p.place || "路上")}</span></div>
+      <div class="prose">${md(p.body) || '<p style="color:var(--muted)">正文会在这里实时显示……</p>'}</div>`;
+  }
+  ["title", "place", "date", "tags", "cover", "excerpt", "body"].forEach((k) => F(k).addEventListener("input", livePreview));
+
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+  function fillForm(p) {
+    editingId = p ? p.id : null;
+    F("title").value = p?.title || ""; F("place").value = p?.place || ""; F("date").value = p?.date || today();
+    F("tags").value = (p?.tags || []).join(", "); F("cover").value = p?.cover || "";
+    F("excerpt").value = p?.excerpt || ""; F("body").value = p?.body || "";
+    pickColor = COLORS.includes(p?.color) ? p.color : "pink";
+    syncSwatches(); $("#codeBox").hidden = true; livePreview();
+  }
+  $("#edForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!F("title").value.trim() && !F("body").value.trim()) { toast("先写点什么再存吧"); F("title").focus(); return; }
+    const p = readForm();
+    if (!p.id) { p.id = newId(p.date); editingId = p.id; }
+    drafts = [p, ...drafts.filter((d) => d.id !== p.id)];
+    const ok = store.set(drafts);
+    toast(ok ? "草稿已存到这台设备" : "这个浏览器不让存草稿，请用「生成代码」");
+    if (ok) burst(innerWidth / 2, innerHeight - 130);
+    renderDrafts(); renderStats(); renderList();
+  });
+  $("#genCode").addEventListener("click", () => {
+    const p = readForm(); if (!p.id) p.id = newId(p.date);
+    const q = (s) => JSON.stringify(s).replace(/<\//g, "<\\/");
+    const body = p.body.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${").replace(/<\//g, "<\\/");
+    $("#codeOut").value = `  {
+    id: ${q(p.id)},
+    title: ${q(p.title)},
+    date: ${q(p.date)},
+    place: ${q(p.place)},
+    tags: ${q(p.tags)},
+    color: ${q(p.color)},
+    cover: ${q(p.cover)},
+    excerpt: ${q(p.excerpt)},
+    body: \`${body}\`
+  },`;
+    $("#codeBox").hidden = false;
+    $("#codeOut").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+  });
+  $("#copyCode").addEventListener("click", async () => {
+    const ta = $("#codeOut");
+    try { await navigator.clipboard.writeText(ta.value); toast("已复制，去粘贴到 POSTS 里吧"); }
+    catch { ta.focus(); ta.select(); toast("已选中，请手动复制"); }
+  });
+  $("#clearForm").addEventListener("click", () => fillForm(null));
+  function renderDrafts() {
+    $("#draftsBox").innerHTML = drafts.length ? `<h3>本机草稿（${drafts.length}）</h3>` + drafts.map((d) => `
+      <div class="draft-row"><span>${esc(d.title)}</span>
+        <button class="btn" type="button" data-edit="${esc(d.id)}">编辑</button>
+        <button class="btn ghost" type="button" data-del="${esc(d.id)}">删除</button></div>`).join("") : "";
+  }
+  $("#draftsBox").addEventListener("click", (e) => {
+    const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+    if (ed) {
+      const d = drafts.find((x) => x.id === ed.dataset.edit);
+      if (d) { fillForm(d); scrollTo(0, 0); }
+    }
+    if (del) {
+      if (del.dataset.armed) {
+        drafts = drafts.filter((d) => d.id !== del.dataset.del); store.set(drafts);
+        if (editingId === del.dataset.del) fillForm(null);
+        renderDrafts(); renderStats(); renderList(); toast("草稿已删除");
+      } else { del.dataset.armed = "1"; del.textContent = "确定删除？"; }
+    }
+  });
+
+  /* ---------- 路由 ---------- */
+  const sections = ["posts", "footprints", "about"];
+  function route() {
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch { /* 保持原样 */ }
+    let view = "home";
+    if (h === "write") view = "editor";
+    else if (h.startsWith("p-") && allPosts().some((p) => p.id === h.slice(2))) view = "reader";
+    ["home", "reader", "editor"].forEach((s) => { $("#" + s).hidden = s !== view; });
+    $("#fab").hidden = view === "editor" || !SITE.showWriteButton;
+    $("#progress").hidden = view !== "reader";
+
+    if (view === "reader") { renderPost(h.slice(2)); scrollTo(0, 0); onScroll(); }
+    else if (view === "editor") { document.title = `写一篇 · ${SITE.title}`; renderDrafts(); livePreview(); scrollTo(0, 0); }
+    else {
+      document.title = SITE.title;
+      if (sections.includes(h)) requestAnimationFrame(() => $("#" + h).scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" }));
+      else scrollTo(0, 0);
+    }
+  }
+  addEventListener("hashchange", route);
+
+  F("date").value = today();
+  syncSwatches();
+  renderStatic(); renderList(); route();
+})();
+</script>
+</body>
+</html>
