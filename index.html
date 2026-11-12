@@ -18,8 +18,8 @@ const SITE = {
   enName: "DURAIN",                    // 显示在头像里的字（有头像图片时不显示）
   title: "Durain 的出走日记",           // 网站标题
   tagline: "把日子过成一张不重样的车票。", // 一句话介绍
-  now: "大理 · 洱海边",                 // 现在在哪（显示在登机牌左边）
-  nextStop: "冰岛",                    // 下一站（显示在登机牌右边）
+  now: "福建 · 福清",                   // 现在在哪（显示在登机牌左边）
+  nextStop: "尼泊尔",                  // 下一站（显示在登机牌右边）
   bio: "自由职业，半个摄影师，全职旅行爱好者。喜欢坐慢车、吃路边摊、和陌生的猫打招呼。这里记录我走过的路和路上的日常。",
   avatar: "",                          // 头像图片地址，例如 "images/me.jpg"；留空就显示彩色字母头像
   facts: ["ENFP", "射手座", "背包客 6 年", "胶片党"], // 小标签，随便加
@@ -28,23 +28,15 @@ const SITE = {
     { label: "Instagram", url: "https://instagram.com" },
     { label: "邮箱 durain@example.com", url: "mailto:durain@example.com" }
   ],
-  // 足迹：会变成护照印章 + 滚动条
+  // 足迹：会变成护照印章 + 滚动条。去过一个地方就加一行，例如：
+  //   { city: "福清", country: "中国", date: "2026.11" },
+  // 空着的时候，滚动条会自动隐藏，印章区显示“还没盖章”
   footprints: [
-    { city: "大理",   country: "中国",   date: "2026.10" },
-    { city: "清迈",   country: "泰国",   date: "2026.03" },
-    { city: "里斯本", country: "葡萄牙", date: "2025.09" },
-    { city: "京都",   country: "日本",   date: "2025.04" },
-    { city: "青岛",   country: "中国",   date: "2024.08" },
-    { city: "伊斯坦布尔", country: "土耳其", date: "2024.05" }
   ],
-  // 愿望清单：done 写 true 表示已经完成（会打勾）；整段删掉就不显示
+  // 愿望清单：done 写 true 表示已经完成（会打勾）。例如：
+  //   { text: "去尼泊尔看一次雪山", done: false },
+  // 空着的时候，整块愿望清单不显示
   wishlist: [
-    { text: "去冰岛追一次极光", done: false },
-    { text: "坐一趟西伯利亚铁路", done: false },
-    { text: "在撒哈拉睡一晚星空帐篷", done: false },
-    { text: "在清迈学会做冬阴功", done: true },
-    { text: "一个人去海边看日出", done: true },
-    { text: "在洱海边住满一个月", done: true }
   ],
   showWriteButton: true                // 网站正式给别人看时可改成 false，隐藏“写一篇”按钮
 };
@@ -57,91 +49,29 @@ const SITE = {
      # 大标题   ## 小标题   **加粗**   *斜体*   ==高亮==
      - 列表     > 引用     [链接文字](网址)   ![图片说明](图片地址)
      空一行 = 新段落
-*/
-const POSTS = [
+
+   写第一篇时，复制下面这段（不含这行说明），粘贴到 POSTS = [ 的下一行，再改成自己的：
   {
-    id: "dali-erhai",
-    title: "在洱海边租了一个月的房子",
-    date: "2026-10-28",
-    place: "大理",
-    tags: ["慢生活", "中国"],
-    color: "aqua",
-    cover: "",
-    excerpt: "每天的计划只有一件事：日落前骑车去才村码头。",
-    body: `原本只打算待一周，结果在古城外的小院子里一住就是一个月。
-
-## 一天是怎么过的
-
-- 早上 9 点被隔壁的狗叫醒
-- 去菜市场买一把野生菌，老板教我怎么炒才不会中毒
-- 下午在院子里晒太阳、修照片
-- 日落前骑车去才村码头
-
-> 房东阿姨说：“来大理的人，一半是来疗伤的，一半是来找伤的。” 我说我是来晒太阳的。
-
-**最喜欢的地方**是喜洲的一家粑粑店，五块钱一个，甜咸都有，排队的全是本地人。
-
-下一站还没想好，可能先回家看看猫。`
-  },
-  {
-    id: "chiangmai-market",
-    title: "清迈周日夜市生存指南",
-    date: "2026-03-16",
-    place: "清迈",
-    tags: ["美食", "泰国"],
-    color: "orange",
-    cover: "",
-    excerpt: "带 500 泰铢，能吃到撑、还能买三条大象裤。",
-    body: `清迈的周日夜市从塔佩门一路延伸到古城中心，走完全程大概要三个小时。
-
-## 必吃清单
-
-- 芒果糯米饭（认准排队最长的那家）
-- 烤猪颈肉配糯米饭
-- 椰子冰淇淋，**一定要加花生碎**
-
-## 小建议
-
-天黑前一小时到，人少、光线好，适合拍照。==记得带现金==，很多小摊不能扫码。
-
-走累了就去寺庙里坐一会儿，晚上的寺庙亮着灯，特别安静。`
-  },
-  {
-    id: "lisbon-tram",
-    title: "里斯本，28 路电车和一场迷路",
-    date: "2025-09-22",
-    place: "里斯本",
-    tags: ["城市漫步", "欧洲"],
-    color: "yellow",
-    cover: "",
-    excerpt: "坐错了方向，却遇到了整趟旅程最好看的一次日落。",
-    body: `黄色的 28 路电车是里斯本的名片，也是我迷路的开始。
-
-我本来要去贝伦塔，结果坐反了方向，一路晃到了 Graça 的山顶。下车的时候正好赶上日落，整座城市的红屋顶都在发光。
-
-> 旅行里最好的部分，通常不在计划里。
-
-那天晚上在山脚下一家小酒馆听了一场 Fado，一句都听不懂，但听哭了。`
-  },
-  {
-    id: "kyoto-sakura",
-    title: "京都赏樱，避开人潮的三个地方",
-    date: "2025-04-05",
-    place: "京都",
-    tags: ["攻略", "日本"],
+    id: "fuqing-first-day",
+    title: "出发前的福清",
+    date: "2026-11-12",
+    place: "福清",
+    tags: ["日常", "中国"],
     color: "pink",
     cover: "",
-    excerpt: "清晨六点的哲学之道，只属于早起的人和猫。",
-    body: `京都的樱花季人多到怀疑人生，但还是有安静的角落。
+    excerpt: "一句话简介，显示在卡片上。",
+    body: `第一段正文。
 
-## 我的私藏
+## 小标题
 
-- **哲学之道**：一定要早上 6 点前去
-- **蹴上倾斜铁道**：中午人多，傍晚反而好
-- **原谷苑**：要坐公交上山，人少花多
+- 列表项一
+- 列表项二
 
-穿了一双新鞋，走了两万步，脚后跟磨破了。下次记得带创可贴。`
-  }
+> 想引用的一句话`
+  },
+   （也可以直接点页面右下角的「写一篇」，它会帮你生成这样的代码。）
+*/
+const POSTS = [
 ];
 </script>
 <script>
@@ -333,6 +263,10 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.25; margin: 0; }
 .stamp:hover { transform: rotate(0deg) scale(1.08) !important; }
 .stamp b { font-family: var(--display); font-weight: 400; font-size: 24px; display: block; padding: 0 12px; }
 .stamp small { font-family: var(--latin); font-weight: 700; font-size: 12px; letter-spacing: .08em; display: block; }
+.stamp-empty { width: 100%; display: flex; align-items: center; gap: 18px; padding: 6px; color: var(--muted); }
+.stamp-empty .ring { flex: none; width: 92px; height: 92px; border-radius: 50%; border: 3px dashed var(--muted); opacity: .55; animation: spin 24s linear infinite; }
+.stamp-empty p { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.4; color: var(--ink); }
+.stamp-empty small { font-family: var(--body); font-size: 14px; color: var(--muted); font-weight: 600; }
 
 /* 关于 */
 .about { margin-top: 64px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; }
@@ -435,6 +369,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
 [hidden] { display: none !important; }
 
 @keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes slide { to { transform: translateX(-50%); } }
 @keyframes morph { 50% { border-radius: 58% 42% 45% 55% / 45% 55% 45% 55%; } }
 @keyframes rise { from { opacity: .3; transform: translateY(14px); } }
@@ -735,8 +670,9 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
     const countries = new Set(fp.map((f) => f.country)).size;
     const items = fp.map((f) => `<span>${esc(f.city)} · ${esc(f.country)}</span>`).join("");
     $("#ticker").innerHTML = items + items;
+    $(".ticker-wrap").hidden = !fp.length;
     $("#stampCount").textContent = `${fp.length} 座城市 / ${countries} 个国家`;
-    $("#stamps").innerHTML = fp.map((f, i) => {
+    $("#stamps").innerHTML = !fp.length ? `<div class="stamp-empty"><span class="ring" aria-hidden="true"></span><p>护照还是空白的<br><small>第一枚印章，在去${esc(SITE.nextStop)}的路上</small></p></div>` : fp.map((f, i) => {
       const rot = ((i * 37) % 24) - 12;
       return `<div class="stamp" style="--c:var(--${COLORS[i % COLORS.length]});transform:rotate(${rot}deg)"><div><small>${esc(f.country)}</small><b>${esc(f.city)}</b><small>${esc(f.date)}</small></div></div>`;
     }).join("");
@@ -758,6 +694,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
   function renderList() {
     const posts = allPosts();
     const tags = ["全部", ...new Set(posts.flatMap((p) => p.tags || []))];
+    $("#filters").hidden = $(".tools").hidden = !posts.length;
     if (!tags.includes(activeTag)) activeTag = "全部";
     $("#filters").innerHTML = tags.map((t) => `<button class="filter" type="button" aria-pressed="${t === activeTag}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
     const q = query.trim().toLowerCase();
@@ -773,7 +710,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
           <p>${esc(p.excerpt || "")}</p>
           ${tagRow(p)}
         </div>
-      </a>`).join("") : `<div class="empty">没有找到相关的日记，换个关键词试试？</div>`;
+      </a>`).join("") : `<div class="empty">${posts.length ? "没有找到相关的日记，换个关键词试试？" : "第一篇日记还在路上，敬请期待。"}</div>`;
   }
   $("#filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tag]"); if (!b) return;
