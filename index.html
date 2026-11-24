@@ -20,9 +20,9 @@ const SITE = {
   tagline: "把日子过成一张不重样的车票。", // 一句话介绍
   now: "福建 · 福清",                   // 现在在哪（显示在登机牌左边）
   nextStop: "尼泊尔",                  // 下一站（显示在登机牌右边）
-  bio: "自由职业，半个摄影师，全职旅行爱好者。喜欢坐慢车、吃路边摊、和陌生的猫打招呼。这里记录我走过的路和路上的日常。",
+  bio: "",                             // 自我介绍，留空就显示“暂时空白”
   avatar: "",                          // 头像图片地址，例如 "images/me.jpg"；留空就显示彩色字母头像
-  facts: ["ENFP", "射手座", "背包客 6 年", "胶片党"], // 小标签，随便加
+  facts: [],                           // 小标签，例如 ["射手座", "胶片党"]，随便加
   links: [                             // 社交链接，不要的删掉
     { label: "小红书", url: "https://www.xiaohongshu.com" },
     { label: "Instagram", url: "https://instagram.com" },
@@ -662,7 +662,10 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
     $("#nowAt").textContent = SITE.now;
     $("#nextStop").textContent = SITE.nextStop;
     $("#avatar").innerHTML = SITE.avatar ? `<img src="${esc(safeUrl(SITE.avatar))}" alt="${esc(SITE.name)}的头像">` : esc(SITE.enName || SITE.name);
-    $("#bio").textContent = SITE.bio;
+    const noAbout = !String(SITE.bio || "").trim() && !(SITE.facts || []).length;
+    $("#bio").textContent = noAbout ? "这里暂时空白，等我想好怎么介绍自己。" : SITE.bio;
+    $("#bio").hidden = !noAbout && !String(SITE.bio || "").trim();
+    $("#facts").hidden = !(SITE.facts || []).length;
     $("#facts").innerHTML = (SITE.facts || []).map((f) => `<span class="chip">${esc(f)}</span>`).join("");
     $("#links").innerHTML = (SITE.links || []).map((l) => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener"><span>${esc(l.label)}</span><span aria-hidden="true">↗</span></a>`).join("");
 
