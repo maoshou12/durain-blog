@@ -72,6 +72,17 @@ const SITE = {
    （也可以直接点页面右下角的「写一篇」，它会帮你生成这样的代码。）
 */
 const POSTS = [
+  {
+    id: "test-post",
+    title: "测试文章",
+    date: "2026-11-29",
+    place: "测试",
+    tags: ["测试"],
+    color: "violet",
+    cover: "",
+    excerpt: "测试",
+    body: `测试`
+  },
 ];
 </script>
 <script>
@@ -379,6 +390,66 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
 }
 .view > .wrap { animation: rise .45s ease-out both; }
 
+/* ---------- 交互与动效：只用 transform / opacity，鼠标静止时不占 CPU ---------- */
+::selection { background: var(--pink); color: #fff; }
+
+/* 首页浮动糖果装饰（纯 CSS，随鼠标轻微视差） */
+.hero { position: relative; }
+.hero > :not(.orbs) { position: relative; z-index: 1; }
+.orbs { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orb { position: absolute; display: block; animation: float var(--t, 9s) ease-in-out infinite;
+  translate: calc(var(--px, 0) * var(--k, 12) * 1px) calc(var(--py, 0) * var(--k, 12) * 1px); transition: translate .35s ease-out; }
+.o1 { width: 56px; height: 56px; border-radius: 50%; background: var(--pink); border: var(--line); right: 7%; top: 10%; --k: 18; --t: 8s; }
+.o2 { width: 38px; height: 38px; border-radius: 50%; border: 6px solid var(--aqua); right: 22%; top: 66%; --k: -12; --t: 11s; }
+.o3 { width: 40px; height: 40px; border-radius: 12px; background: var(--yellow); border: var(--line); right: 2.5%; top: 60%; --k: 24; --t: 10s; }
+.o4 { right: 20%; top: 4%; font-size: 44px; line-height: 1; color: var(--lime); -webkit-text-stroke: 2px var(--dark); --k: -22; animation: floatSpin 18s linear infinite; }
+.hero .avatar { translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 8px); }
+@keyframes float { 50% { transform: translateY(-14px) rotate(8deg); } }
+@keyframes floatSpin { to { transform: rotate(360deg); } }
+
+/* 名字逐字入场，悬停时单个字母弹起 */
+.ch { display: inline-block; transition: transform .28s cubic-bezier(.3,1.8,.5,1); animation: chIn .55s cubic-bezier(.2,.9,.3,1.3) backwards; animation-delay: calc(var(--i) * 55ms + 120ms); }
+.ch:hover { transform: translateY(-.16em) rotate(-8deg); }
+@keyframes chIn { from { opacity: .35; transform: translateY(.45em) rotate(10deg); } }
+
+/* 足迹滚动条：悬停暂停 */
+.ticker:hover .ticker-track { animation-play-state: paused; }
+
+/* 滚动入场：只有首屏以下的元素才会先隐藏，滚到时弹出 */
+.pre { opacity: 0; translate: 0 26px; }
+.rv-go { opacity: 1; translate: 0 0; transition: opacity .55s ease var(--d, 0ms), translate .7s cubic-bezier(.2,.9,.3,1.25) var(--d, 0ms); }
+
+/* 印章：像盖章一样砸下来；点击再盖一次 */
+.stamp-in { animation: stampIn .55s cubic-bezier(.2,.9,.3,1.3) backwards; }
+.stamp-hit { animation: stampHit .45s cubic-bezier(.2,.9,.3,1.3); }
+@keyframes stampIn { from { scale: 1.9; opacity: 0; } 55% { opacity: 1; } }
+@keyframes stampHit { 40% { scale: 1.18; rotate: -10deg; } }
+
+/* 卡片：聚光灯跟着鼠标走 */
+.grid { position: relative; }
+.card { position: relative; }
+.card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--yellow) 42%, transparent), transparent 62%); }
+.card:hover::after { opacity: .9; }
+
+/* 仅鼠标设备：卡片 3D 倾斜、按钮磁吸、光标圈 */
+html.fx .card:hover { transform: perspective(900px) translate(-3px, -4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .1s linear, box-shadow .22s; }
+html.fx [data-mag] { transition: transform .22s cubic-bezier(.3,1.6,.5,1), translate .3s cubic-bezier(.3,1.6,.5,1), background-color .15s, box-shadow .15s; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
+.cursor.on { opacity: 1; }
+.cursor span { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border: 2.5px solid var(--pink); border-radius: 50%;
+  transition: transform .28s cubic-bezier(.3,1.6,.5,1), background-color .2s, border-color .2s, opacity .15s; }
+.cursor[data-k="link"] span { transform: scale(1.55); background: color-mix(in srgb, var(--yellow) 45%, transparent); border-color: var(--ink); }
+.cursor[data-k="card"] span { transform: scale(2.5); background: color-mix(in srgb, var(--pink) 20%, transparent); }
+.cursor[data-k="text"] span { opacity: 0; }
+.cursor.down span, .cursor.down[data-k] span { transform: scale(.75); }
+
+@media (max-width: 760px) {
+  .o3, .o4 { display: none; }
+  .o1 { width: 38px; height: 38px; right: 5%; top: 5%; }
+  .o2 { width: 28px; height: 28px; border-width: 5px; right: 12%; top: 40%; }
+}
+
 @media (max-width: 760px) {
   .logo { font-size: 18px; }
   .nav a { padding: 6px 7px; font-size: 14px; }
@@ -430,6 +501,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
   <section id="home" class="view">
     <div class="wrap">
       <div class="hero">
+        <div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4">✦</i></div>
         <button class="avatar" id="avatar" type="button" aria-label="撒一把彩纸"></button>
         <div>
           <h1 class="hi">嗨，我是 <span class="hl" id="heroName"></span></h1>
@@ -656,7 +728,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
   let activeTag = "全部", query = "";
   function renderStatic() {
     $("#logoText").textContent = SITE.title;
-    $("#heroName").textContent = SITE.name;
+    $("#heroName").innerHTML = [...String(SITE.name)].map((c, i) => `<span class="ch" style="--i:${i}">${c === " " ? " " : esc(c)}</span>`).join("");
     $("#stubName").textContent = SITE.enName || SITE.name;
     $("#tagline").textContent = SITE.tagline;
     $("#nowAt").textContent = SITE.now;
@@ -693,6 +765,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
     const countries = new Set(fp.map((f) => f.country)).size;
     $("#stats").innerHTML = [[allPosts().length, "篇日记"], [fp.length, "座城市"], [countries, "个国家"]]
       .map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+    fx.refresh();
   }
   function renderList() {
     const posts = allPosts();
@@ -714,6 +787,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
           ${tagRow(p)}
         </div>
       </a>`).join("") : `<div class="empty">${posts.length ? "没有找到相关的日记，换个关键词试试？" : "第一篇日记还在路上，敬请期待。"}</div>`;
+    fx.refresh();
   }
   $("#filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tag]"); if (!b) return;
@@ -747,11 +821,14 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
     document.title = `${p.title} · ${SITE.title}`;
   }
   const bar = $("#progress").firstElementChild;
-  function onScroll() {
+  let sTick = 0;
+  function paintProgress() {
+    sTick = 0;
     if ($("#progress").hidden) return;
     const max = root.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
   }
+  function onScroll() { if (!sTick) sTick = requestAnimationFrame(paintProgress); }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
 
@@ -874,7 +951,7 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
     else if (h.startsWith("p-") && allPosts().some((p) => p.id === h.slice(2))) view = "reader";
     ["home", "reader", "editor"].forEach((s) => { $("#" + s).hidden = s !== view; });
     $("#fab").hidden = view === "editor" || !SITE.showWriteButton;
-    $("#progress").hidden = view !== "reader";
+    $("#progress").hidden = view === "editor";
 
     if (view === "reader") { renderPost(h.slice(2)); scrollTo(0, 0); onScroll(); }
     else if (view === "editor") { document.title = `写一篇 · ${SITE.title}`; renderDrafts(); livePreview(); scrollTo(0, 0); }
@@ -883,8 +960,137 @@ footer { margin: 70px 0 40px; text-align: center; color: var(--muted); font-size
       if (sections.includes(h)) requestAnimationFrame(() => $("#" + h).scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" }));
       else scrollTo(0, 0);
     }
+    onScroll(); fx.refresh();
   }
   addEventListener("hashchange", route);
+
+  /* ---------- 交互 / 动效：全部原生、无外部资源；减少动效或触屏时自动降级 ---------- */
+  const fx = (() => {
+    const motion = !reduceMotion();
+    const fine = motion && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const hasIO = motion && "IntersectionObserver" in window;
+    if (fine) root.classList.add("fx");
+
+    /* 滚动入场（元素进入视野才触发，触发后立刻停止观察） */
+    const io = hasIO ? new IntersectionObserver((list) => {
+      for (const en of list) if (en.isIntersecting) { io.unobserve(en.target); reveal(en.target); }
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 }) : null;
+    function reveal(el) {
+      if (el.classList.contains("pre")) el.classList.add("rv-go");
+      if (el.classList.contains("stamps")) el.querySelectorAll(".stamp").forEach((s, i) => { s.style.animationDelay = i * 80 + "ms"; s.classList.add("stamp-in"); });
+      setTimeout(() => { el.classList.remove("pre", "rv-go"); el.style.removeProperty("--d"); }, 1100);
+    }
+    /* 数字滚动 */
+    function count(el) {
+      const n = parseInt(el.textContent, 10);
+      if (!motion || !(n > 0)) return;
+      const t0 = performance.now();
+      const step = (t) => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      step(t0);
+    }
+    const TARGETS = ".section-head, .card, .stamps, .panel, .pager a, .article-cover, .prose blockquote, .prose img";
+    let queued = false;
+    function scan() {
+      queued = false;
+      let k = 0;
+      document.querySelectorAll(TARGETS).forEach((el) => {
+        if (el.dataset.fx || el.closest(".preview") || !el.getClientRects().length) return;
+        el.dataset.fx = "1";
+        if (!io) return;
+        if (el.getBoundingClientRect().top > innerHeight * 0.94) { el.classList.add("pre"); el.style.setProperty("--d", (k++ % 3) * 70 + "ms"); }
+        io.observe(el);
+      });
+      document.querySelectorAll(".stat b:not([data-c])").forEach((b) => {
+        if (!b.getClientRects().length) return;
+        b.dataset.c = "1"; count(b);
+      });
+    }
+
+    /* 点击：印章重新盖一次，数字格撒彩纸 */
+    document.addEventListener("click", (e) => {
+      const s = e.target.closest(".stamp");
+      if (s) {
+        s.classList.remove("stamp-in", "stamp-hit"); s.style.animationDelay = "0ms"; void s.offsetWidth; s.classList.add("stamp-hit");
+        const r = s.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+      } else if (e.target.closest(".stat")) burst(e.clientX, e.clientY);
+    });
+
+    /* 仅鼠标：光标圈、头图视差、卡片倾斜与聚光、按钮磁吸 */
+    if (fine) {
+      const cur = document.createElement("div");
+      cur.className = "cursor"; cur.setAttribute("aria-hidden", "true"); cur.innerHTML = "<span></span>";
+      document.body.appendChild(cur);
+      const hero = $(".hero");
+      let mx = 0, my = 0, cx = 0, cy = 0, run = false, seen = false, heroOn = false, heroDirty = false;
+      if (hasIO) new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(hero);
+      const frame = () => {
+        cx += (mx - cx) * 0.24; cy += (my - cy) * 0.24;
+        cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+        if (heroDirty) {
+          hero.style.setProperty("--px", (mx / innerWidth * 2 - 1).toFixed(3));
+          hero.style.setProperty("--py", (my / innerHeight * 2 - 1).toFixed(3));
+          heroDirty = false;
+        }
+        if (Math.abs(mx - cx) > 0.2 || Math.abs(my - cy) > 0.2) requestAnimationFrame(frame); else run = false;
+      };
+      addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        mx = e.clientX; my = e.clientY;
+        if (!seen) { seen = true; cx = mx; cy = my; cur.classList.add("on"); }
+        if (heroOn) heroDirty = true;
+        if (!run) { run = true; requestAnimationFrame(frame); }
+      }, { passive: true });
+      root.addEventListener("mouseleave", () => { seen = false; cur.classList.remove("on"); });
+      addEventListener("pointerdown", () => cur.classList.add("down"), { passive: true });
+      addEventListener("pointerup", () => cur.classList.remove("down"), { passive: true });
+      document.addEventListener("pointerover", (e) => {
+        if (e.pointerType !== "mouse" || !e.target.closest) return;
+        const t = e.target.closest("input,textarea,select") ? "text"
+          : e.target.closest(".card") ? "card"
+          : e.target.closest("a,button,.stamp,.stat") ? "link" : "";
+        if (cur.dataset.k !== t) cur.dataset.k = t;
+      }, { passive: true });
+
+      /* 卡片倾斜 + 聚光灯 */
+      const grid = $("#grid");
+      let tc = null, tx = 0, ty = 0, traf = 0;
+      const tilt = () => {
+        traf = 0;
+        if (!tc || !tc.isConnected) return;
+        const g = grid.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (tx - g.left - tc.offsetLeft) / tc.offsetWidth));
+        const y = Math.min(1, Math.max(0, (ty - g.top - tc.offsetTop) / tc.offsetHeight));
+        tc.style.setProperty("--ry", ((x - 0.5) * 9).toFixed(2) + "deg");
+        tc.style.setProperty("--rx", ((0.5 - y) * 7).toFixed(2) + "deg");
+        tc.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        tc.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      };
+      grid.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const c = e.target.closest(".card"); if (!c) return;
+        tc = c; tx = e.clientX; ty = e.clientY;
+        if (!traf) traf = requestAnimationFrame(tilt);
+      }, { passive: true });
+      grid.addEventListener("pointerout", (e) => {
+        const c = e.target.closest(".card");
+        if (c && !c.contains(e.relatedTarget)) ["--rx", "--ry", "--mx", "--my"].forEach((p) => c.style.removeProperty(p));
+      }, { passive: true });
+
+      /* 按钮磁吸：靠近时轻轻被吸过去 */
+      const mag = (el, s) => {
+        if (!el) return;
+        el.dataset.mag = "";
+        el.addEventListener("pointermove", (e) => {
+          if (e.pointerType !== "mouse") return;
+          const r = el.getBoundingClientRect();
+          el.style.translate = `${((e.clientX - r.left - r.width / 2) * s).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * s).toFixed(1)}px`;
+        }, { passive: true });
+        el.addEventListener("pointerleave", () => { el.style.translate = ""; });
+      };
+      mag($("#fab"), 0.3); mag($("#themeBtn"), 0.35); mag($("#randomBtn"), 0.25);
+    }
+    return { refresh() { if (!queued) { queued = true; requestAnimationFrame(scan); } } };
+  })();
 
   F("date").value = today();
   syncSwatches();
