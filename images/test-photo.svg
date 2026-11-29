@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#ffd23f"/>
+  <circle cx="230" cy="210" r="170" fill="#ff4fa3" stroke="#1d1236" stroke-width="8"/>
+  <circle cx="980" cy="560" r="230" fill="#2dd4e6" stroke="#1d1236" stroke-width="8"/>
+  <circle cx="640" cy="690" r="90" fill="#a3e635" stroke="#1d1236" stroke-width="8"/>
+  <rect x="780" y="90" width="190" height="190" rx="40" fill="#9b6bff" stroke="#1d1236" stroke-width="8" transform="rotate(14 875 185)"/>
+  <text x="600" y="420" text-anchor="middle" font-family="sans-serif" font-size="150" font-weight="800" fill="#ffffff" stroke="#1d1236" stroke-width="10" paint-order="stroke">测试图片</text>
+</svg>
