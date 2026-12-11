@@ -8,7 +8,7 @@
 2. 写好标题、地点、正文，右边会实时预览。
 3. 点「下载新网页」，会下载一个已经放好这篇文章的 `index.html`。
 4. 到 GitHub 仓库页面点 **Add file → Upload files**，把它拖进去覆盖原来的 `index.html`，点 **Commit changes**。
-5. Cloudflare Pages 会自动更新，一两分钟后刷新网站就能看到。
+5. Cloudflare 会自动重新部署，一两分钟后刷新网站就能看到。
 
 > 「存草稿」只存在当前这台设备的浏览器里，别人看不到。
 > 想先藏起一篇文章，在它的配置里加一行 `hidden: true,`。
@@ -23,12 +23,32 @@
 2. 文件名用英文或数字，例如 `kathmandu-01.jpg`。
 3. 上传到 `images/` 文件夹，然后在文章里写 `![图片说明](images/kathmandu-01.jpg)`，或者把封面写成 `cover: "images/kathmandu-01.jpg"`。
 
-## 怎么部署到 Cloudflare Pages
+## 网站在 Cloudflare 上是怎么跑的
 
-1. 登录 Cloudflare，进入 **Workers & Pages → Create → Pages → Connect to Git**，选这个仓库。
-2. 设置：Framework preset 选 **None**，Build command 留空，Build output directory 填 `/`。
-3. 点 **Save and Deploy**。以后每次往 `main` 分支提交，网站都会自动更新。
-4. `_headers` 文件会被 Cloudflare 自动读取，给网站加安全和缓存设置，不用管它。
+这个仓库已经接到 Cloudflare 上了（用的是 Cloudflare 的 **Workers** 静态网站方式，项目名 `durain-blog`）。
+每次往 `main` 分支提交，Cloudflare 会自动重新部署，一两分钟后网站就是最新的。
+在 GitHub 上每次提交旁边会出现一个「Workers Builds: durain-blog」的勾，绿色就是部署成功。
+
+### 找到网站地址
+
+1. 登录 Cloudflare，进入 **Workers & Pages**，点 `durain-blog`。
+2. 打开 **Domains**（或 **Settings → Domains & Routes**）页，能看到 `durain-blog.<你的子域名>.workers.dev` 这个免费地址，点开就是网站。
+
+### 国内访问：建议绑一个自己的域名
+
+`workers.dev`（以及 `pages.dev`）这类 Cloudflare 免费地址在中国大陆常常打不开。Durain 和国内的朋友要能看，最好绑一个自己的域名：
+
+1. 准备一个域名（可以在 Cloudflare 的 **Domains** 页直接买，也可以用别处买的）。用别处买的，要先在 Cloudflare 里 **Add a domain**，再按提示到原注册商那里把 nameserver 改成 Cloudflare 给的两个。
+2. 回到 **Workers & Pages → durain-blog → Domains**（或 **Settings → Domains & Routes**），点 **Add → Custom domain**，填比如 `blog.你的域名.com`，确认。
+3. Cloudflare 会自动加好 DNS 和证书，几分钟后就能用新地址打开。
+
+> 绑了自己的域名后国内一般能打开，但 Cloudflare 免费版在国内的速度不算快，图片记得压缩。
+
+### 如果以后想换成 Cloudflare Pages
+
+也可以：**Workers & Pages → Create → Pages → Connect to Git** 选这个仓库，Framework preset 选 **None**，Build command 留空，Build output directory 填 `/`。不过现在的 Workers 方式已经能自动部署，没必要换。
+
+`_headers` 文件两种方式都会自动读取，给网站加安全和缓存设置，不用管它。
 
 ## 上线前检查
 
