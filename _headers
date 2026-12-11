@@ -1,0 +1,9 @@
+# Cloudflare Pages 读取这个文件，给网站加上安全和缓存设置。不用改。
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/images/*
+  Cache-Control: public, max-age=604800
