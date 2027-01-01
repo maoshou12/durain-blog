@@ -2,6 +2,15 @@
 
 一个单文件的个人旅行博客：所有内容都在 `index.html` 里，不需要安装任何东西。
 
+## 调整动效
+
+打开系统「减少动态效果」即可使用静态版，日夜切换、筛选和阅读仍可正常使用。动效都在 `index.html` 内，不需要联网加载动画库。
+
+- 首页：搜索 `.mesh::after` 调整渐变漂移周期（18 秒），离开首屏暂停；`.flight .plane` 控制纸飞机入场（0.9 秒）。两者只在宽度至少 1000px、支持鼠标悬停的设备上播放。搜索 `.brand:hover` 可关闭标志扫光。
+- 卡片：搜索 `const glow`，调整 `--rx`、`--ry` 的角度（上下 3°、左右 4°），以及封面和标题的位移。要单独关闭视差，在 `pointermove` 监听器首行加 `return;`。
+- 筛选：搜索 `id: "shuffle"` 修改换位时长（200 毫秒），或把 `const animate = filtering ...` 整行改成 `const animate = false;`。不会改变文章顺序。
+- 泼墨：搜索 `function spill` 修改黑白墨色及分叉，想直接切换主题可在 `const ctx = inkLayer.getContext` 前加 `return apply();`。
+
 ## 怎么写新文章（最省事）
 
 1. 打开网站，点右上角的铅笔按钮「写一篇」（或者在网址后面加 `#write`）。
